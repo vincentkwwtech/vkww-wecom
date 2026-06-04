@@ -31,3 +31,10 @@ services:
     privileged: true
     shm_size: 1g
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "${WECOM_CPU_LIMIT:-2.0}"
+          memory: "${WECOM_MEM_LIMIT:-4g}"
+        reservations:
+          memory: 512m
