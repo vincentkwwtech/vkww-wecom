@@ -1,0 +1,33 @@
+services:
+  wecom:
+    build:
+      context: .
+      args:
+        WECHAT_INSTALLER_URL: ${WECHAT_INSTALLER_URL:-https://work.weixin.qq.com/wework_admin/commdownload?platform=win&from=wwindex}
+    image: wecom-latest
+    container_name: wecom-latest
+    environment:
+      DISPLAY: ${DISPLAY}
+      WINEDEBUG: "-all"
+      WINE_DPI: ${WINE_DPI:-120}
+      AUDIO_GID: "${AUDIO_GID:-}"
+      VIDEO_GID: "${VIDEO_GID:-}"
+      GID: "${GID:-1000}"
+      UID: "${UID:-1000}"
+      XMODIFIERS: ${XMODIFIERS:-@im=fcitx}
+      GTK_IM_MODULE: ${GTK_IM_MODULE:-fcitx}
+      QT_IM_MODULE: ${QT_IM_MODULE:-fcitx}
+      DBUS_SESSION_BUS_ADDRESS: ${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/1000/bus}
+    volumes:
+      - ${WECOM_DATA:-~/.wecom}/wine:/home/user/.wine
+      - ${WECOM_DATA:-~/.wecom}/wxwork:/home/user/WXWork
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /run/user/${UID:-1000}:/run/user/1000:ro
+    extra_hosts:
+      - "dldir1.qq.com:127.0.0.1"
+    devices:
+      - /dev/snd:/dev/snd
+    ipc: host
+    privileged: true
+    shm_size: 1g
+    restart: unless-stopped
