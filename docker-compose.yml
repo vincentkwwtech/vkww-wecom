@@ -6,6 +6,8 @@ services:
         WECHAT_INSTALLER_URL: ${WECHAT_INSTALLER_URL:-https://work.weixin.qq.com/wework_admin/commdownload?platform=win&from=wwindex}
     image: wecom-latest
     container_name: wecom-latest
+    hostname: DoWork
+    mac_address: "02:42:ac:11:00:88"
     environment:
       DISPLAY: ${DISPLAY}
       WINEDEBUG: "-all"
@@ -23,6 +25,7 @@ services:
       - ${WECOM_DATA:-~/.wecom}/wxwork:/home/user/WXWork
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - /run/user/${UID:-1000}:/run/user/1000:ro
+      - /etc/machine-id:/etc/machine-id:ro
     extra_hosts:
       - "dldir1.qq.com:127.0.0.1"
     devices:
