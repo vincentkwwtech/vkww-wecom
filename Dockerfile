@@ -99,6 +99,9 @@ RUN gosu user bash -c '\
     done; \
     wineserver --wait 2>/dev/null || true'
 
+# Snapshot built Wine prefix for first-run initialization
+RUN cp -a /home/user/.wine /opt/wine-prefix
+
 COPY wecom-entrypoint.sh /usr/local/bin/wecom-entrypoint
 RUN chmod +x /usr/local/bin/wecom-entrypoint
 

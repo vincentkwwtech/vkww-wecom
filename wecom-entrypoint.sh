@@ -33,6 +33,16 @@ setup_font_dpi() {
     /v LogPixels /t REG_DWORD /d "$dpi" /f > /dev/null 2>&1 || true
 }
 
+init_wine_prefix() {
+  # If the mounted Wine prefix is empty (first run), copy from image snapshot
+  if [[ ! -f "$WINEPREFIX/system.reg" ]]; then
+    echo "First run: initializing Wine prefix from image..."
+    cp -a /opt/wine-prefix/. "$WINEPREFIX/"
+    chown -R "$WECOM_USER:$WECOM_GROUP" "$WINEPREFIX"
+    echo "Wine prefix initialized."
+  fi
+}
+
 setup_user_group() {
   if [[ -n "${AUDIO_GID:-}" ]]; then
     groupmod -o -g "$AUDIO_GID" audio 2>/dev/null || true
@@ -108,5 +118,6 @@ if [[ "$(id -u)" -ne 0 ]]; then
 else
   setup_user_group
   setup_hostname
+  init_wine_prefix
   exec gosu "$WECOM_USER" "$0" "$@"
 fi
